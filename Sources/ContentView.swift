@@ -63,34 +63,60 @@ struct ContentView: View {
         .frame(maxWidth: .infinity)
     }
 
-    private var addBar: some View {
-        GlassEffectContainer(spacing: 12) {
-            VStack(spacing: 8) {
-                Picker("עדיפות", selection: $newTaskPriority) {
-                    ForEach(Priority.allCases) { priority in
-                        Text(priority.label).tag(priority)
-                    }
-                }
-                .pickerStyle(.segmented)
-
-                HStack {
-                    TextField("משימה חדשה...", text: $newTaskTitle)
-                        .textFieldStyle(.roundedBorder)
-                        .onSubmit(addTask)
-
-                    Button(action: addTask) {
-                        Image(systemName: "plus")
-                            .font(.title3.weight(.semibold))
-                            .frame(width: 32, height: 32)
-                    }
-                    .buttonStyle(.glass)
-                    .disabled(newTaskTitle.trimmingCharacters(in: .whitespaces).isEmpty)
+    private var addBarContent: some View {
+        VStack(spacing: 8) {
+            Picker("עדיפות", selection: $newTaskPriority) {
+                ForEach(Priority.allCases) { priority in
+                    Text(priority.label).tag(priority)
                 }
             }
-            .padding()
-            .glassEffect(in: .rect(cornerRadius: 24))
+            .pickerStyle(.segmented)
+
+            HStack {
+                TextField("משימה חדשה...", text: $newTaskTitle)
+                    .textFieldStyle(.roundedBorder)
+                    .onSubmit(addTask)
+
+                addButton
+            }
         }
         .padding()
+    }
+
+    @ViewBuilder
+    private var addButton: some View {
+        let isEmpty = newTaskTitle.trimmingCharacters(in: .whitespaces).isEmpty
+
+        if #available(iOS 26.0, *) {
+            Button(action: addTask) {
+                Image(systemName: "plus")
+                    .font(.title3.weight(.semibold))
+                    .frame(width: 32, height: 32)
+            }
+            .buttonStyle(.glass)
+            .disabled(isEmpty)
+        } else {
+            Button(action: addTask) {
+                Image(systemName: "plus.circle.fill")
+                    .font(.title)
+            }
+            .buttonStyle(.borderedProminent)
+            .disabled(isEmpty)
+        }
+    }
+
+    @ViewBuilder
+    private var addBar: some View {
+        if #available(iOS 26.0, *) {
+            GlassEffectContainer(spacing: 12) {
+                addBarContent
+                    .glassEffect(in: .rect(cornerRadius: 24))
+            }
+            .padding()
+        } else {
+            addBarContent
+                .background(.bar)
+        }
     }
 
     private func addTask() {
