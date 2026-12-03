@@ -5,6 +5,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: macos-latest
@@ -58,3 +61,13 @@ jobs:
         with:
           name: DemoApp-unsigned-ipa
           path: DemoApp-unsigned.ipa
+
+      - name: Publish IPA to a stable GitHub Release (direct URL)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete latest-ipa --yes --cleanup-tag --repo "$GITHUB_REPOSITORY" || true
+          gh release create latest-ipa DemoApp-unsigned.ipa \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Latest unsigned IPA" \
+            --notes "Auto-published by CI from commit ${{ github.sha }}"
