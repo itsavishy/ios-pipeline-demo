@@ -1,0 +1,17 @@
+name: DemoApp
+options:
+  bundleIdPrefix: com.itsavishy
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  DemoApp:
+    type: application
+    platform: iOS
+    sources: [Sources]
+    info:
+      path: Sources/Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.itsavishy.demoapp
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
