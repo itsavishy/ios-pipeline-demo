@@ -2,7 +2,7 @@ name: DemoApp
 options:
   bundleIdPrefix: com.itsavishy
   deploymentTarget:
-    iOS: "17.0"
+    iOS: "26.0"
 targets:
   DemoApp:
     type: application

@@ -27,9 +27,8 @@ struct TaskRow: View {
                 .font(.caption2)
                 .padding(.horizontal, 8)
                 .padding(.vertical, 3)
-                .background(task.priority.color.opacity(0.15))
                 .foregroundStyle(task.priority.color)
-                .clipShape(Capsule())
+                .glassEffect(.regular.tint(task.priority.color), in: .capsule)
         }
         .animation(.spring(duration: 0.3), value: task.isDone)
         .padding(.vertical, 4)

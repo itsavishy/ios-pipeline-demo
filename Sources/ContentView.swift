@@ -64,28 +64,33 @@ struct ContentView: View {
     }
 
     private var addBar: some View {
-        VStack(spacing: 8) {
-            Picker("עדיפות", selection: $newTaskPriority) {
-                ForEach(Priority.allCases) { priority in
-                    Text(priority.label).tag(priority)
+        GlassEffectContainer(spacing: 12) {
+            VStack(spacing: 8) {
+                Picker("עדיפות", selection: $newTaskPriority) {
+                    ForEach(Priority.allCases) { priority in
+                        Text(priority.label).tag(priority)
+                    }
+                }
+                .pickerStyle(.segmented)
+
+                HStack {
+                    TextField("משימה חדשה...", text: $newTaskTitle)
+                        .textFieldStyle(.roundedBorder)
+                        .onSubmit(addTask)
+
+                    Button(action: addTask) {
+                        Image(systemName: "plus")
+                            .font(.title3.weight(.semibold))
+                            .frame(width: 32, height: 32)
+                    }
+                    .buttonStyle(.glass)
+                    .disabled(newTaskTitle.trimmingCharacters(in: .whitespaces).isEmpty)
                 }
             }
-            .pickerStyle(.segmented)
-
-            HStack {
-                TextField("משימה חדשה...", text: $newTaskTitle)
-                    .textFieldStyle(.roundedBorder)
-                    .onSubmit(addTask)
-
-                Button(action: addTask) {
-                    Image(systemName: "plus.circle.fill")
-                        .font(.title)
-                }
-                .disabled(newTaskTitle.trimmingCharacters(in: .whitespaces).isEmpty)
-            }
+            .padding()
+            .glassEffect(in: .rect(cornerRadius: 24))
         }
         .padding()
-        .background(.bar)
     }
 
     private func addTask() {
